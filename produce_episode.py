@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Produce a full mastered Persian podcast episode (WAV + broadcast MP3 -16 LUFS)
-using Higgs Audio v3 (4B MLX) or Chatterbox V2.5 (MLX) with chunk checkpointing."""
+using Higgs Audio v3 (4B, MLX) with per-chunk checkpointing, so interrupted runs can resume."""
 
 import argparse
 import json
@@ -48,7 +48,7 @@ def trim_and_fade(w: np.ndarray, sr: int, fade_ms: float = 12.0) -> np.ndarray:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Full Persian Podcast Episode Producer (MLX)")
+    parser = argparse.ArgumentParser(description="Render and master a full Persian podcast episode with Higgs Audio v3 (MLX)")
     parser.add_argument("--script", required=True, help="Path to Persian TTS-ready script .txt")
     parser.add_argument("--voice", required=True, help="Path to user's own reference WAV")
     parser.add_argument("--ref-text", default="", help="Transcript of reference WAV (recommended for Higgs v3)")
