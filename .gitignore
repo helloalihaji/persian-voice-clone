@@ -1,0 +1,24 @@
+# Virtual environments & caches
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+
+# Large weights, generated outputs & personal voice samples
+models/
+voices/
+input/
+episodes/
+outputs/
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.safetensors
+*.pt
+*.bin
+
+# OS & logs
+.DS_Store
+*.log
+*.pid

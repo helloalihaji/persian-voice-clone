@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استودیو کلون صدای فارسی — Local Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">🎙️</div>
+      <div>
+        <h1>استودیو کلون صدای فارسی</h1>
+        <p class="subtitle">اجرای ۱۰۰٪ لوکال روی Apple Silicon — تست و مقایسه مدل‌های پادکست و یوتیوب</p>
+      </div>
+    </div>
+    <div class="status-group" id="modelStatusGroup">
+      <div class="pill" id="pillChat">
+        <span class="dot"></span>
+        <span>Chatterbox V2.5 (MIT)</span>
+        <span class="pill-state">...</span>
+      </div>
+      <div class="pill" id="pillHiggs">
+        <span class="dot"></span>
+        <span>Higgs Audio v3 (4B)</span>
+        <span class="pill-state">...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio-grid">
+    <!-- Primary Input Column -->
+    <section class="col-primary">
+      <!-- Card 1: Reference Voice -->
+      <div class="card">
+        <div class="card-head">
+          <h2>۱. صدای مرجع خودت</h2>
+          <span class="hint">بهترین نتیجه: ۸ تا ۱۲ ثانیه، اتاق ساکت، بدون موزیک</span>
+        </div>
+
+        <div class="voice-capture">
+          <div class="record-box">
+            <button type="button" class="btn-record" id="btnRecord">
+              <span class="rec-dot"></span>
+              <span id="recordLabel">شروع ضبط با میکروفون</span>
+            </button>
+            <div class="rec-meta">
+              <span class="rec-timer" id="recTimer">00:00</span>
+              <canvas id="levelCanvas" width="160" height="28"></canvas>
+            </div>
+          </div>
+
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept="audio/*,.m4a,.mp3,.wav,.ogg,.flac,.webm" hidden />
+            <span class="drop-title">یا فایل صدا رو بنداز اینجا (کلیک کن)</span>
+            <span class="drop-sub">پشتیبانی از m4a (آیفون/مک)، mp3، wav</span>
+          </label>
+        </div>
+
+        <div class="draft-voice hidden" id="draftVoiceBox">
+          <div class="draft-head">
+            <strong id="draftFileName">صدای ضبط‌شده</strong>
+            <button type="button" class="btn-ghost btn-xs" id="btnCancelDraft">لغو</button>
+          </div>
+          <audio id="draftAudio" controls></audio>
+          <div class="draft-fields">
+            <input type="text" id="voiceNameInput" placeholder="نام صدا (مثلاً: صدای خودم - پادکست)" value="صدای خودم" />
+            <input type="text" id="voiceRefTextInput" placeholder="متن فایل مرجع (توصیه‌شده برای Higgs Audio v3)" />
+          </div>
+          <button type="button" class="btn-primary btn-sm" id="btnSaveVoice">ذخیره در لیست صداها</button>
+        </div>
+
+        <div class="voices-list" id="voicesList">
+          <div class="empty-mini">هنوز صدایی ذخیره نشده — با میکروفون ضبط کن یا فایل آپلود کن.</div>
+        </div>
+      </div>
+
+      <!-- Card 2: Persian Script & Synthesis -->
+      <div class="card">
+        <div class="card-head">
+          <h2>۲. متن پادکست فارسی</h2>
+          <div class="chips">
+            <button type="button" class="chip" data-preset="podcast">پادکست فناوری</button>
+            <button type="button" class="chip" data-preset="youtube">مقدمه یوتیوب</button>
+            <button type="button" class="chip" data-preset="story">داستان‌گویی</button>
+          </div>
+        </div>
+
+        <div class="diacritic-bar">
+          <span>کمک‌تلفظ (درج در محل نشانگر):</span>
+          <button type="button" class="dia-btn" data-char="ِ" title="کسره / کسره اضافه">ـِ (کسره اضافه)</button>
+          <button type="button" class="dia-btn" data-char="َ" title="فتحه">ـَ</button>
+          <button type="button" class="dia-btn" data-char="ُ" title="ضمه">ـُ</button>
+          <button type="button" class="dia-btn" data-char="ٔ" title="همزه اضافه مثل خانهٔ">ـٔ (خانهٔ)</button>
+        </div>
+
+        <textarea id="scriptInput" rows="6" placeholder="متن فارسی پادکست رو اینجا بنویس..."></textarea>
+
+        <div class="script-stats">
+          <span id="charCount">۰ کاراکتر</span>
+          <span id="wordCount">۰ کلمه</span>
+          <span id="estDuration">زمان تقریبی: ~۰ ثانیه</span>
+        </div>
+
+        <div class="controls-section">
+          <div class="segmented" id="modeSelector" role="radiogroup" aria-label="انتخاب مدل">
+            <button type="button" class="seg-btn active" data-mode="chatterbox">Chatterbox V2.5 (MIT)</button>
+            <button type="button" class="seg-btn" data-mode="higgs">Higgs Audio v3 (4B)</button>
+            <button type="button" class="seg-btn" data-mode="both">مقایسه هر دو مدل</button>
+          </div>
+
+          <div class="sliders-row">
+            <label class="slider-item" id="chatExagWrap">
+              <div class="slider-label">
+                <span>لحن Chatterbox (Exaggeration)</span>
+                <strong id="chatExagVal">0.52 (پادکستی)</strong>
+              </div>
+              <input type="range" id="chatExag" min="0.35" max="0.70" step="0.01" value="0.52" />
+            </label>
+
+            <label class="slider-item" id="higgsTempWrap">
+              <div class="slider-label">
+                <span>تنوع لحن Higgs v3 (Temp)</span>
+                <strong id="higgsTempVal">0.85</strong>
+              </div>
+              <input type="range" id="higgsTemp" min="0.50" max="1.20" step="0.05" value="0.85" />
+            </label>
+          </div>
+
+          <button type="button" class="btn-generate" id="btnGenerate">
+            <span id="btnGenText">ساخت صدای کلون‌شده</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secondary Results & History Column -->
+    <section class="col-secondary">
+      <div class="card">
+        <div class="card-head">
+          <h2>خروجی و مقایسه</h2>
+          <span class="badge-live hidden" id="liveBadge">در حال تولید...</span>
+        </div>
+
+        <div class="progress-panel hidden" id="progressPanel">
+          <div class="progress-head">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="spinner"></span>
+              <strong id="progressModel">آماده‌سازی...</strong>
+            </div>
+            <button type="button" class="btn-ghost btn-xs" id="btnCancelJob">توقف</button>
+          </div>
+          <pre class="log-box" id="logBox"></pre>
+        </div>
+
+        <div class="results-area" id="currentResults">
+          <div class="empty-state">
+            <p>صدای خودت رو انتخاب کن، متن رو بنویس و دکمه <strong>«ساخت صدای کلون‌شده»</strong> رو بزن تا نتیجه اینجا ظاهر بشه.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>تاریخچه تست‌ها</h2>
+          <span class="hint" id="historyCount">۰ مورد</span>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="empty-mini">هنوز تستی ذخیره نشده است.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
