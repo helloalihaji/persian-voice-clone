@@ -457,14 +457,16 @@ These folders are created at runtime and are git-ignored:
 
 ## Model licenses
 
-This repository's **code** is MIT licensed. The **model weights** it downloads are **not** part of this repository and have their own licenses. Check each model card before commercial use. Based on the notes in this project's code and earlier docs:
+This repository's **code** is MIT licensed. The **model weights** it downloads are **not** part of this repository and have their own licenses. Check each model card before commercial use. As of December 2026:
 
-| Model | License (as noted in this project, verify on the model card) |
+| Model | License (from the Hugging Face model card, checked December 2026) |
 | --- | --- |
-| OmniVoice (`mlx-community/OmniVoice-*`) | Weights under **CC-BY-NC** (non-commercial) |
+| OmniVoice (`mlx-community/OmniVoice-8bit` / `-bfloat16`) | **Apache-2.0** on the MLX conversion's card. The original `k2-fsa/OmniVoice` card states no license, so check it before commercial use. |
 | Chatterbox Persian Expressive V2.5 (`ramin-mahmoodi/Chatterbox-Persian-Expressive`) | **MIT** |
-| Chatterbox base assets (`ResembleAI/chatterbox`) | See the Resemble AI model card |
-| Higgs Audio v3 4B (`whitelabel/mlx-q6-higgs-tts-3-4b`, by Boson AI) | Boson AI's license. The studio notes it is free for podcast/YouTube use under a creator grant **with attribution to Boson AI** |
+| Chatterbox base assets (`ResembleAI/chatterbox`) | **MIT** |
+| Higgs Audio v3 4B (`whitelabel/mlx-q6-higgs-tts-3-4b`, by Boson AI) | **Boson Higgs TTS 3 Research and Non-Commercial License**. Its *Creator Use Grant* allows publishing and monetizing creative content (podcasts, videos, audiobooks) on channels you own, **if every published piece visibly credits "Boson AI's Higgs Audio"** in the audio or its description. Hosting the model for others, offering it as a service, or other commercial use needs a separate license from Boson AI. |
+
+This table is a summary, not legal advice. Licenses can change, so read the model card before you publish anything.
 
 Third-party tools such as `ffmpeg`, `yt-dlp` and `youtube-transcript-api` have their own licenses too. Downloading YouTube content is subject to YouTube's Terms of Service.
 

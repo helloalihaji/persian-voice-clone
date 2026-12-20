@@ -232,9 +232,10 @@ async function saveDraftVoice() {
 }
 
 function licenseHint(model) {
-  if (model === "chatterbox") return "لایسنس MIT — کاملاً آزاد برای یوتیوب تجاری";
-  if (model === "higgs") return "رایگان برای پادکست و یوتیوب (Creator Grant با ذکر نام Boson AI)";
-  return "لایسنس CC-BY-NC — غیرتجاری";
+  // Short summaries of each model card's licence. Not legal advice: check the model card before publishing.
+  if (model === "chatterbox") return "لایسنس MIT (طبق کارت مدل) — قبل از انتشار کارت مدل را چک کن";
+  if (model === "higgs") return "برای محتوای کریتورها (حتی درآمدزا) آزاد است، به شرط ذکر واضح «Boson AI's Higgs Audio»؛ بقیهٔ کاربردها غیرتجاری";
+  return "لایسنس Apache-2.0 (طبق کارت مدل mlx-community) — قبل از انتشار کارت مدل را چک کن";
 }
 
 function renderResultCards(results) {
