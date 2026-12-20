@@ -58,6 +58,8 @@ This repository is a toolkit for **zero-shot Persian voice cloning** that runs l
 
 It is aimed at Persian podcasters and YouTubers who want to compare models and then produce long-form narration.
 
+> **Responsible use:** clone only your own voice, or a voice you have explicit written consent to use, and label AI-generated audio. See [Privacy and responsible use](#privacy-and-responsible-use).
+
 ---
 
 ## Features
@@ -446,7 +448,8 @@ These folders are created at runtime and are git-ignored:
 - `fetch_transcript.py`, which contacts YouTube.
 
 **Consent**
-- Only clone voices you own or have explicit permission to use.
+- Only clone your own voice, or a voice whose owner has given explicit written consent.
+- Respect the copyright of any transcript or text you re-voice; `fetch_transcript.py` is meant for your own content or content you have rights to.
 - Label synthetic audio where appropriate.
 - Follow the rules of the platforms you publish on.
 
